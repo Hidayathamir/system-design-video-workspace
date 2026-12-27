@@ -16,6 +16,14 @@ kokoro-models/
 *.aac
 **/media/
 
+# Individual video projects stay local; keep the folder guide in Git.
+/projects/*
+!/projects/README.md
+
+# Agent-generated task plans and specs stay local.
+/docs/superpowers/plans/
+/docs/superpowers/specs/
+
 # Python and tool caches
 __pycache__/
 *.py[cod]

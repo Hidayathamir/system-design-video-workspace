@@ -8,9 +8,10 @@ Create system design explainers here using the project-local OpenCode skill
 1. Create a separate folder for each video, such as `projects/cache-expiry/`.
 2. Open a new OpenCode session in that folder, or the workspace root.
 3. Ask the agent to use `@system-design-mechanism-video` and name the topic.
-4. Keep each project's scripts, narration text, timelines, and other source
-   files in its folder. Generated audio, video, and Manim `media/` folders are
-   ignored by Git.
+4. Keep each project's scripts, narration text, timelines, and other files in
+   its folder. Individual project folders and generated media are ignored by
+   Git; back them up separately if you want to keep or move them. Agent-generated
+   task plans and specs under `docs/superpowers/` are also local-only.
 5. Review the opening cover, explanation, captions, audio, and platform preview.
 
 ## Set up a fresh clone
