@@ -1,0 +1,27 @@
+[
+  {
+    "start": 0.25,
+    "duration": 5.632,
+    "text": "The server sends a fifty dollar payment to the provider, with idempotency key one two three."
+  },
+  {
+    "start": 6.282,
+    "duration": 4.702,
+    "text": "The provider saves the key, charges fifty dollars, and stores the result."
+  },
+  {
+    "start": 11.384,
+    "duration": 4.736,
+    "text": "But the success response is lost, so the server doesn't know if the payment worked."
+  },
+  {
+    "start": 16.52,
+    "duration": 4.394666666666667,
+    "text": "The server retries the same payment with the same key, one two three."
+  },
+  {
+    "start": 21.314666666666668,
+    "duration": 9.024,
+    "text": "The provider finds the saved result and returns it, without making another charge. This assumes the provider supports idempotency for this operation."
+  }
+]

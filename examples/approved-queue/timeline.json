@@ -1,0 +1,97 @@
+[
+  {
+    "start": 0.4,
+    "duration": 4.181333333333333,
+    "text": "A worker can finish a queue job, then crash before it says so."
+  },
+  {
+    "start": 5.381333333333333,
+    "duration": 5.312,
+    "text": "Here is job J forty two. It asks us to reserve one item from inventory."
+  },
+  {
+    "start": 11.493333333333332,
+    "duration": 6.293333333333333,
+    "text": "The queue gives the job to a worker. It hides the message for thirty seconds while the worker processes it."
+  },
+  {
+    "start": 18.586666666666666,
+    "duration": 5.632,
+    "text": "That hiding period is called the visibility timeout. The message is not deleted yet."
+  },
+  {
+    "start": 25.018666666666665,
+    "duration": 4.808666666666666,
+    "text": "The worker updates the database. Available stock goes from ten to nine."
+  },
+  {
+    "start": 30.627333333333333,
+    "duration": 5.973333333333334,
+    "text": "Then the worker crashes before it sends an acknowledgement. The queue cannot see the database change."
+  },
+  {
+    "start": 37.400666666666666,
+    "duration": 5.034666666666666,
+    "text": "When the visibility timeout expires, the queue makes the same job visible again."
+  },
+  {
+    "start": 43.23533333333333,
+    "duration": 7.06,
+    "text": "A new worker receives J forty two. With a naive handler, it subtracts one again. Stock wrongly falls to eight."
+  },
+  {
+    "start": 51.09533333333333,
+    "duration": 3.734,
+    "text": "Let's rewind. How can we make this job safe to repeat?"
+  },
+  {
+    "start": 55.62933333333333,
+    "duration": 7.082666666666666,
+    "text": "Give every logical job a stable ID. Keep a completed jobs table with a unique constraint on that ID."
+  },
+  {
+    "start": 63.51199999999999,
+    "duration": 6.442666666666667,
+    "text": "In one database transaction, insert J forty two into that table, and subtract one from stock."
+  },
+  {
+    "start": 70.75466666666667,
+    "duration": 7.327333333333334,
+    "text": "Commit both changes together. If the transaction fails, both roll back. Only acknowledge after a successful commit."
+  },
+  {
+    "start": 78.882,
+    "duration": 7.061333333333334,
+    "text": "Now suppose the worker crashes after commit, but before acknowledgement. The queue later redelivers the same ID."
+  },
+  {
+    "start": 86.74333333333334,
+    "duration": 5.930666666666666,
+    "text": "The new worker tries the insert. The unique constraint finds J forty two already recorded."
+  },
+  {
+    "start": 93.474,
+    "duration": 5.696,
+    "text": "It skips the inventory update, then acknowledges the duplicate. Stock stays at nine."
+  },
+  {
+    "start": 99.97,
+    "duration": 7.530666666666667,
+    "text": "This works when the job ID stays stable, the database commit is durable, and the record is kept for the full retry window."
+  },
+  {
+    "start": 108.30066666666667,
+    "duration": 9.92,
+    "text": "A database transaction cannot include an unrelated external API call. Use that service's idempotency key, or an outbox with an idempotent receiver."
+  },
+  {
+    "start": 119.02066666666667,
+    "duration": 8.277333333333333,
+    "text": "A short visibility timeout recovers quickly, but can cause overlapping workers. A long timeout delays recovery after a crash."
+  },
+  {
+    "start": 128.098,
+    "duration": 6.406,
+    "text": "For long jobs, extend visibility when supported. Even so, design for duplicate delivery."
+  }
+]

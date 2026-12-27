@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Safe,DejaVu Sans,27,&H00FFFFFF,&H000000FF,&HAA000000,&HAA000000,-1,0,0,0,100,100,0,0,3,3,0,2,65,65,140,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:04.58,Safe,,0,0,0,,A worker can finish a queue job,\Nthen crash before it says so.
+Dialogue: 0,0:00:05.38,0:00:10.69,Safe,,0,0,0,,Here is job J forty two. It asks us\Nto reserve one item from inventory.
+Dialogue: 0,0:00:11.49,0:00:15.12,Safe,,0,0,0,,The queue gives the job to a\Nworker. It hides the message for
+Dialogue: 0,0:00:15.12,0:00:17.79,Safe,,0,0,0,,thirty seconds while the worker\Nprocesses it.
+Dialogue: 0,0:00:18.59,0:00:23.12,Safe,,0,0,0,,That hiding period is called the\Nvisibility timeout. The message is
+Dialogue: 0,0:00:23.12,0:00:24.22,Safe,,0,0,0,,not deleted yet.
+Dialogue: 0,0:00:25.02,0:00:29.48,Safe,,0,0,0,,The worker updates the database.\NAvailable stock goes from ten to
+Dialogue: 0,0:00:29.48,0:00:29.83,Safe,,0,0,0,,nine.
+Dialogue: 0,0:00:30.63,0:00:34.73,Safe,,0,0,0,,Then the worker crashes before it\Nsends an acknowledgement. The queue
+Dialogue: 0,0:00:34.73,0:00:36.60,Safe,,0,0,0,,cannot see the database change.
+Dialogue: 0,0:00:37.40,0:00:41.27,Safe,,0,0,0,,When the visibility timeout\Nexpires, the queue makes the same
+Dialogue: 0,0:00:41.27,0:00:42.44,Safe,,0,0,0,,job visible again.
+Dialogue: 0,0:00:43.24,0:00:47.72,Safe,,0,0,0,,A new worker receives J forty two.\NWith a naive handler, it subtracts
+Dialogue: 0,0:00:47.72,0:00:50.30,Safe,,0,0,0,,one again. Stock wrongly falls to\Neight.
+Dialogue: 0,0:00:51.10,0:00:54.83,Safe,,0,0,0,,Let's rewind. How can we make this\Njob safe to repeat?
+Dialogue: 0,0:00:55.63,0:01:00.62,Safe,,0,0,0,,Give every logical job a stable ID.\NKeep a completed jobs table with a
+Dialogue: 0,0:01:00.62,0:01:02.71,Safe,,0,0,0,,unique constraint on that ID.
+Dialogue: 0,0:01:03.51,0:01:08.26,Safe,,0,0,0,,In one database transaction, insert\NJ forty two into that table, and
+Dialogue: 0,0:01:08.26,0:01:09.95,Safe,,0,0,0,,subtract one from stock.
+Dialogue: 0,0:01:10.75,0:01:14.94,Safe,,0,0,0,,Commit both changes together. If\Nthe transaction fails, both roll
+Dialogue: 0,0:01:14.94,0:01:18.08,Safe,,0,0,0,,back. Only acknowledge after a\Nsuccessful commit.
+Dialogue: 0,0:01:18.88,0:01:22.38,Safe,,0,0,0,,Now suppose the worker crashes\Nafter commit, but before
+Dialogue: 0,0:01:22.38,0:01:25.94,Safe,,0,0,0,,acknowledgement. The queue later\Nredelivers the same ID.
+Dialogue: 0,0:01:26.74,0:01:31.26,Safe,,0,0,0,,The new worker tries the insert.\NThe unique constraint finds J forty
+Dialogue: 0,0:01:31.26,0:01:32.67,Safe,,0,0,0,,two already recorded.
+Dialogue: 0,0:01:33.47,0:01:38.20,Safe,,0,0,0,,It skips the inventory update, then\Nacknowledges the duplicate. Stock
+Dialogue: 0,0:01:38.20,0:01:39.17,Safe,,0,0,0,,stays at nine.
+Dialogue: 0,0:01:39.97,0:01:43.89,Safe,,0,0,0,,This works when the job ID stays\Nstable, the database commit is
+Dialogue: 0,0:01:43.89,0:01:47.50,Safe,,0,0,0,,durable, and the record is kept for\Nthe full retry window.
+Dialogue: 0,0:01:48.30,0:01:52.60,Safe,,0,0,0,,A database transaction cannot\Ninclude an unrelated external API
+Dialogue: 0,0:01:52.60,0:01:56.63,Safe,,0,0,0,,call. Use that service's\Nidempotency key, or an outbox with
+Dialogue: 0,0:01:56.63,0:01:58.22,Safe,,0,0,0,,an idempotent receiver.
+Dialogue: 0,0:01:59.02,0:02:03.70,Safe,,0,0,0,,A short visibility timeout recovers\Nquickly, but can cause overlapping
+Dialogue: 0,0:02:03.70,0:02:07.30,Safe,,0,0,0,,workers. A long timeout delays\Nrecovery after a crash.
+Dialogue: 0,0:02:08.10,0:02:13.09,Safe,,0,0,0,,For long jobs, extend visibility\Nwhen supported. Even so, design for
+Dialogue: 0,0:02:13.09,0:02:14.50,Safe,,0,0,0,,duplicate delivery.

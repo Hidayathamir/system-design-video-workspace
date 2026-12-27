@@ -1,0 +1,29 @@
+# Local Python environments and model weights
+.kokoro-venv/
+.venv/
+kokoro-models/
+*.onnx
+*.onnx.data
+
+# Generated video, audio, and render output
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+**/media/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.cache/
+.ruff_cache/
+.pytest_cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example

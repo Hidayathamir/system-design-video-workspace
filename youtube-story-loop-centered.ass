@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Safe,DejaVu Sans,29,&H00FFFFFF,&H000000FF,&H9A000000,&H9A000000,-1,0,0,0,100,100,0,0,3,4,0,2,90,90,455,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:02.29,Safe,,0,0,0,,Design a platform like YouTube.
+Dialogue: 0,0:00:02.29,0:00:06.51,Safe,,0,0,0,,How would you handle large\Nuploads for millions of users?
+Dialogue: 0,0:00:06.82,0:00:08.35,Safe,,0,0,0,,Let's start with one upload.
+Dialogue: 0,0:00:08.35,0:00:12.03,Safe,,0,0,0,,A creator is halfway through a\Nlarge video when their\Nconnection drops.
+Dialogue: 0,0:00:12.75,0:00:15.64,Safe,,0,0,0,,We could ask them to upload the\Nwhole file again.
+Dialogue: 0,0:00:15.64,0:00:17.38,Safe,,0,0,0,,But that wastes time and\Nbandwidth.
+Dialogue: 0,0:00:18.05,0:00:22.59,Safe,,0,0,0,,Instead, the client opens an\Nupload session and sends the\Nvideo in parts.
+Dialogue: 0,0:00:22.59,0:00:26.44,Safe,,0,0,0,,After a disconnect, it asks the\Nserver which parts were saved,
+Dialogue: 0,0:00:26.44,0:00:28.19,Safe,,0,0,0,,then retries the missing ones.
+Dialogue: 0,0:00:29.25,0:00:33.50,Safe,,0,0,0,,Once the upload is complete,\Nbackground workers create\Nplayback versions.
+Dialogue: 0,0:00:33.50,0:00:38.18,Safe,,0,0,0,,A content delivery network then\Nserves video segments close to\Nviewers.
+Dialogue: 0,0:00:38.85,0:00:43.12,Safe,,0,0,0,,The key distinction: upload\Ncomplete does not mean ready to\Nwatch.
+Dialogue: 0,0:00:43.12,0:00:44.67,Safe,,0,0,0,,Processing must succeed first.
