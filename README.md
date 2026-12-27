@@ -26,10 +26,13 @@ Do not assume the copied virtual environment works on a different machine.
 
 ## References
 
-- `payment-mechanism-test.mp4` and `payment_mechanism_scene.py`: a mechanism
+- `examples/payment/payment-mechanism-test.mp4` and the accompanying scene:
+  a mechanism
   test the user liked. Its video is local and ignored by Git.
 - `examples/approved-queue/`: source and a local video for a queue explainer
   the user liked. The rendered video is ignored by Git.
+- `examples/legacy-references/`: earlier local reference videos, ignored by Git.
+- `shared/`: reusable diagram helpers and a caption style.
 - `system-design-tiktok` is an older project-local skill retained for reference;
   prefer `system-design-mechanism-video` for the current workflow.
 

@@ -35,16 +35,16 @@ Prefer `system-design-mechanism-video` for the current workflow; this older skil
 is retained for reference.
 
 Successful references the user liked:
-- `john-upload-echo.mp4`: example-led narration and visuals.
-- `rate-limit-echo.mp4`: rate limiting.
-- `payment-idempotency-echo.mp4`: more advanced topic; user's latest approved result.
+- `examples/legacy-references/john-upload-echo.mp4`: example-led narration and visuals.
+- `examples/legacy-references/rate-limit-echo.mp4`: rate limiting.
+- `examples/payment/payment-idempotency-echo.mp4`: an earlier advanced example.
 
 Start from the existing pattern instead of copying old output unchanged:
-- `payment_voice.py`: generate separate Kokoro voice clips and a JSON timeline.
-- `payment_video.py`: Manim scene reads the timeline and builds diagrams.
-- `payment_assemble_audio.py`: assemble voice clips and ASS captions.
+- `examples/payment/payment_voice.py`: generate separate Kokoro voice clips and a JSON timeline.
+- `examples/payment/payment_video.py`: Manim scene reads the timeline and builds diagrams.
+- `examples/payment/payment_assemble_audio.py`: assemble voice clips and ASS captions.
 - `.kokoro-venv/`, `kokoro-models/kokoro-v1.0.onnx`, and `kokoro-models/voices-v1.0.bin`: local voice environment and models.
-- `youtube-story-loop-centered.ass`: existing caption style used by the assembly script.
+- `shared/youtube-story-loop-centered.ass`: existing caption style used by the assembly script.
 
 Check those files and prerequisites before use. Adapt script, file names, and timings to the new topic. The caption assembly code estimates timing from text length; it is **not** word-level alignment. If a reliable local aligner is available, use it; otherwise disclose approximate timing. Sync visual changes to the spoken idea, rather than changing visuals on a fixed timer. Preserve natural pauses.
 

@@ -5,6 +5,7 @@ import numpy as np
 import soundfile as sf
 
 base = Path(__file__).resolve().parent
+root = base.parents[1]
 timeline = json.loads((base / "payment-timeline.json").read_text())
 rate = 24000
 length = int((timeline[-1]["start"] + timeline[-1]["duration"] + 0.5) * rate)
@@ -16,7 +17,9 @@ def stamp(seconds):
     return f"{n // 360000}:{n // 6000 % 60:02}:{n // 100 % 60:02}.{n % 100:02}"
 
 
-header = (base / "youtube-story-loop-centered.ass").read_text().split("[Events]\n")[0]
+header = (
+    (root / "shared/youtube-story-loop-centered.ass").read_text().split("[Events]\n")[0]
+)
 events = [
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",

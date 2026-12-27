@@ -1,10 +1,17 @@
 import json
-from youtube_design import *
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from shared.youtube_design import *
 
 
 class PaymentVideo(Scene):
     def construct(self):
-        timeline = json.load(open("payment-timeline.json", encoding="utf-8"))
+        timeline = json.loads(
+            (Path(__file__).resolve().parent / "payment-timeline.json").read_text()
+        )
         self.camera.background_color = "#080B10"
         ink, teal, gold, coral = "#E7E8E2", "#62D6CA", "#F3C36B", "#F48379"
 

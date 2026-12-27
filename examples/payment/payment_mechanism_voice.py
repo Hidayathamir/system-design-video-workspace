@@ -6,6 +6,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 base = Path(__file__).resolve().parent
+root = base.parents[1]
 lines = [
     "The server sends a fifty dollar payment to the provider, with idempotency key one two three.",
     "The provider saves the key, charges fifty dollars, and stores the result.",
@@ -14,8 +15,8 @@ lines = [
     "The provider finds the saved result and returns it, without making another charge. This assumes the provider supports idempotency for this operation.",
 ]
 voice = Kokoro(
-    str(base / "kokoro-models/kokoro-v1.0.onnx"),
-    str(base / "kokoro-models/voices-v1.0.bin"),
+    str(root / "kokoro-models/kokoro-v1.0.onnx"),
+    str(root / "kokoro-models/voices-v1.0.bin"),
 )
 timeline = []
 position = 0.25

@@ -9,7 +9,7 @@ Make the mechanism visible. The viewer should see what each system knows, what c
 
 ## Approved reference
 
-In this project, `payment-mechanism-test.mp4` is a positively reviewed test. Locate the project root (the ancestor containing `.opencode/skills/system-design-mechanism-video/`) and inspect its reference video, `payment_mechanism_scene.py`, `payment_mechanism_voice.py`, and `payment-mechanism-timeline.json`. The user said “this is sooo much better”; do not assume which individual feature caused that response.
+In this project, `examples/payment/payment-mechanism-test.mp4` is a positively reviewed test. Locate the project root (the ancestor containing `.opencode/skills/system-design-mechanism-video/`) and inspect that video and the accompanying `examples/payment/payment_mechanism_scene.py`, `payment_mechanism_voice.py`, and `payment-mechanism-timeline.json`. The user said “this is sooo much better”; do not assume which individual feature caused that response.
 
 The user also liked `examples/approved-queue/queue-worker-crash.mp4`, which
 builds its diagram progressively and explains the problem and solution. Both

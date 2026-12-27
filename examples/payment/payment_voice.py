@@ -4,6 +4,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 base = Path(__file__).resolve().parent
+root = base.parents[1]
 lines = [
     "John taps pay. His bank charges him, but the response gets lost. Should his app try again?",
     "If it sends a new payment request, John could pay twice. But if it doesn't retry, the app may never learn whether the payment worked.",
@@ -16,8 +17,8 @@ lines = [
     "The idea isn't to avoid retries. It's to make retries safe. If this video helped, hit subscribe and follow.",
 ]
 model = Kokoro(
-    str(base / "kokoro-models/kokoro-v1.0.onnx"),
-    str(base / "kokoro-models/voices-v1.0.bin"),
+    str(root / "kokoro-models/kokoro-v1.0.onnx"),
+    str(root / "kokoro-models/voices-v1.0.bin"),
 )
 timeline = []
 time = 0.2

@@ -1,0 +1,47 @@
+[
+  {
+    "text": "John taps pay. His bank charges him, but the response gets lost. Should his app try again?",
+    "start": 0.2,
+    "duration": 5.947333333333333
+  },
+  {
+    "text": "If it sends a new payment request, John could pay twice. But if it doesn't retry, the app may never learn whether the payment worked.",
+    "start": 6.467333333333333,
+    "duration": 7.327333333333334
+  },
+  {
+    "text": "Here's a safer approach. Before sending the payment, the app creates a unique ID for John's purchase.",
+    "start": 14.114666666666668,
+    "duration": 6.08
+  },
+  {
+    "text": "If the response gets lost, it retries with the same ID.",
+    "start": 20.51466666666667,
+    "duration": 3.9466666666666668
+  },
+  {
+    "text": "The payment system uses that ID to recognize the retry and return the original result instead of making a new charge.",
+    "start": 24.781333333333336,
+    "duration": 7.552
+  },
+  {
+    "text": "That ID is called an idempotency key.",
+    "start": 32.653333333333336,
+    "duration": 3.008
+  },
+  {
+    "text": "One important detail: your server and payment provider must both handle retries safely.",
+    "start": 35.98133333333334,
+    "duration": 5.653333333333333
+  },
+  {
+    "text": "Saving the key only in your database doesn't guarantee the provider won't charge twice.",
+    "start": 41.954666666666675,
+    "duration": 5.354666666666667
+  },
+  {
+    "text": "The idea isn't to avoid retries. It's to make retries safe. If this video helped, hit subscribe and follow.",
+    "start": 47.62933333333334,
+    "duration": 6.716
+  }
+]

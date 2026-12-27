@@ -1,5 +1,5 @@
 from manim import *
-from visual_prototype import video_frame
+from .visual_prototype import video_frame
 import wave
 
 config.pixel_width = 720
