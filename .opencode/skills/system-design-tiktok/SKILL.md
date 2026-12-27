@@ -48,7 +48,7 @@ Start from the existing pattern instead of copying old output unchanged:
 
 Check those files and prerequisites before use. Adapt script, file names, and timings to the new topic. The caption assembly code estimates timing from text length; it is **not** word-level alignment. If a reliable local aligner is available, use it; otherwise disclose approximate timing. Sync visual changes to the spoken idea, rather than changing visuals on a fixed timer. Preserve natural pauses.
 
-The established rendering method is Manim in the locally available `manimcommunity/manim:stable` Docker image, with `--disable_caching`, followed by FFmpeg to combine animation, narration, and captions. The existing files show the invocation and encoding conventions. Manim caching previously caused missing narration, so verify audio even when a render succeeds.
+The established rendering method is Manim in Docker using the image pinned in `manim-image.txt`, with `--disable_caching`, followed by FFmpeg to combine animation, narration, and captions. The root README documents fresh-clone setup. The existing files show invocation and encoding conventions. Verify audio even when a render succeeds.
 
 ## Review before delivery
 

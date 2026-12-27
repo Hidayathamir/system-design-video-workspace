@@ -5,8 +5,8 @@ import textwrap
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-root = Path("/home/hidayat/Downloads/url-shortener-demo")
 here = Path(__file__).resolve().parent
+root = here.parents[1]
 lines = [
     "A worker can finish a queue job, then crash before it says so.",
     "Here is job J forty two. It asks us to reserve one item from inventory.",

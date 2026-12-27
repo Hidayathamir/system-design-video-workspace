@@ -45,7 +45,7 @@ Design the opening frame to work as the profile cover: use a large, high-contras
 
 ## Local production
 
-- Use the free local workflow already in this project: Kokoro ONNX voice `am_echo`, Manim in Docker, and FFmpeg. Check prerequisites and existing source before use. Resolve shared reference files and model paths from the project root. Write all new scripts, intermediate files, render outputs, and deliverables in the current task's own folder; do not change shared files.
+- Use the free local workflow already in this project: Kokoro ONNX voice `am_echo`, Manim in Docker, and FFmpeg. Follow the root README for fresh-clone setup and use the image pinned in `manim-image.txt`. Check prerequisites and existing source before use. Resolve shared reference files and model paths from the project root. Write all new scripts, intermediate files, render outputs, and deliverables in the current task's own folder; do not change shared files.
 - Generate narration in sections, measure each section, and align relevant visual events to speech. Reserve readable space for captions and likely platform controls; actual safe areas vary.
 - Treat voice clarity as the priority, not a loudness number alone. Start from the original voice clips. Level uneven phrases before applying compression; use gentle stages and peak control only as needed. Avoid heavy limiting, harsh EQ, boosted silence, and distorted speech.
 - Measure final narration loudness and true peak, not only stream presence. Aim for approximately **-14 LUFS integrated** with a true-peak limit around -1.5 dBTP, as the user's chosen starting level—not a guaranteed TikTok standard. If peaks prevent the target, reassess dynamics rather than crushing the audio.
